@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Carômetro SENAC Taboão da Serra</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, Arial, sans-serif;
+}
+
+body{
+    background:#eef3f8;
+}
+
+/* CABEÇALHO */
+
+header{
+    background:#004A8D;
+    color:white;
+    text-align:center;
+    padding:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,.25);
+}
+
+.logo{
+    width:170px;
+    display:block;
+    margin:0 auto 10px auto;
+}
+
+.senac{
+    font-size:60px;
+    font-weight:900;
+    letter-spacing:3px;
+}
+
+.unidade{
+    font-size:28px;
+    font-weight:bold;
+    color:#F58220;
+}
+
+.subtitulo{
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* TURMAS */
+
+#paginaTurmas{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:40px;
+    min-height:75vh;
+}
+
+.cardTurma{
+    width:280px;
+    height:180px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+    border-top:10px solid #F58220;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+    transition:.3s;
+}
+
+.cardTurma:hover{
+    background:#004A8D;
+    transform:translateY(-8px);
+}
+
+.cardTurma h2{
+    color:#004A8D;
+    font-size:36px;
+}
+
+.cardTurma p{
+    font-size:20px;
+    font-weight:bold;
+}
+
+.cardTurma:hover h2,
+.cardTurma:hover p{
+    color:white;
+}
+
+/* ALUNOS */
+
+#paginaAlunos{
+    display:none;
+    padding:30px;
+}
+
+.listaAlunos{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.aluno{
+    width:220px;
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.aluno:hover{
+    transform:scale(1.05);
+}
+
+.aluno img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #004A8D;
+}
+
+.nomeAluno{
+    margin-top:10px;
+    font-weight:bold;
+    color:#004A8D;
+}
+
+/* PERFIL */
+
+#paginaPerfil{
+    display:none;
+    max-width:1000px;
+    margin:auto;
+    padding:30px;
+}
+
+.cardPerfil{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+.fotoPerfil{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:50%;
+    border:6px solid #004A8D;
+    display:block;
+    margin:auto;
+}
+
+.nomePerfil{
+    text-align:center;
+    margin-top:20px;
+    color:#004A8D;
+}
+
+.bloco{
+    margin-top:20px;
+    background:#f8f8f8;
+    border-left:6px solid #F58220;
+    padding:15px;
+    border-radius:10px;
+}
+
+.bloco h3{
+    color:#004A8D;
+    margin-bottom:10px;
+}
+
+.botao{
+    background:#F58220;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.botao:hover{
+    background:#d96e10;
+}
+
+#tituloTurma{
+    color:#004A8D;
+    margin-bottom:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<img
+class="logo"
+src="https://upload.wikimedia.org/wikipedia/commons/8/86/Senac_logo.svg"
+alt="Logo SENAC">
+
+<div class="senac">SENAC</div>
+
+<div class="unidade">
+TABOÃO DA SERRA
+</div>
+
+<div class="subtitulo">
+Carômetro de Estudantes
+</div>
+
+</header>
+
+<!-- TURMAS -->
+
+<div id="paginaTurmas">
+
+<div class="cardTurma" onclick="abrirTurma('1º A Informática')">
+<h2>1º A</h2>
+<p>Informática</p>
+</div>
+
+<div class="cardTurma" onclick="abrirTurma('1º A Ciência de Dados')">
+<h2>1º A</h2>
+<p>Ciência de Dados</p>
+</div>
+
+<div class="cardTurma" onclick="abrirTurma('1º A Publicidade')">
+<h2>1º A</h2>
+<p>Publicidade</p>
+</div>
+
+<div class="cardTurma" onclick="abrirTurma('1º B Publicidade')">
+<h2>1º B</h2>
+<p>Publicidade</p>
+</div>
+
+<div class="cardTurma" onclick="abrirTurma('2º A Informática')">
+<h2>2º A</h2>
+<p>Informática</p>
+</div>
+
+<div class="cardTurma" onclick="abrirTurma('2º B Ciência de Dados')">
+<h2>2º B</h2>
+<p>Ciência de Dados</p>
+</div>
+
+<div class="cardTurma" onclick="abrirTurma('3º A Informática')">
+<h2>3º A</h2>
+<p>Informática</p>
+</div>
+
+<div class="cardTurma" onclick="abrirTurma('3º B Ciência de Dados')">
+<h2>3º B</h2>
+<p>Ciência de Dados</p>
+</div>
+
+</div>
+
+<!-- ALUNOS -->
+
+<div id="paginaAlunos">
+
+<button class="botao" onclick="voltarTurmas()">
+← Voltar para Turmas
+</button>
+
+<h1 id="tituloTurma"></h1>
+
+<div class="listaAlunos">
+
+<div class="aluno" onclick="abrirAluno('João Pedro Silva')">
+
+<img src="https://via.placeholder.com/200" alt="Aluno">
+
+<div class="nomeAluno">
+João Pedro Silva
+</div>
+
+</div>
+
+<div class="aluno" onclick="abrirAluno('Maria Oliveira Santos')">
+
+<img src="https://via.placeholder.com/200" alt="Aluno">
+
+<div class="nomeAluno">
+Maria Oliveira Santos
+</div>
+
+</div>
+
+<div class="aluno" onclick="abrirAluno('Pedro Henrique Costa')">
+
+<img src="https://via.placeholder.com/200" alt="Aluno">
+
+<div class="nomeAluno">
+Pedro Henrique Costa
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PERFIL -->
+
+<div id="paginaPerfil">
+
+<button class="botao" onclick="voltarAlunos()">
+← Voltar para Alunos
+</button>
+
+<div class="cardPerfil">
+
+<img
+class="fotoPerfil"
+src="https://via.placeholder.com/400"
+alt="Aluno">
+
+<h1 class="nomePerfil" id="nomePerfil">
+João Pedro Silva
+</h1>
+
+<div class="bloco">
+<h3>Singularidades</h3>
+<ul>
+<li>Excelente raciocínio lógico</li>
+<li>Aprendizado rápido</li>
+<li>Facilidade com tecnologia</li>
