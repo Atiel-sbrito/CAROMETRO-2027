@@ -1,0 +1,10 @@
+{
+  "description": "Apresente e pesquise estudantes do Ensino Médio Técnico por turma, com perfis individuais que ajudam a comunidade escolar a conhecer suas habilidades, interesses e projetos.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
